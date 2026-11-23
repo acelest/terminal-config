@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# spaces — monte des espaces herdr : un agent Claude + un shell par projet.
+#
+#   spaces add <nom> [dossier]
+#                       nouveau projet : un space, agent + shell.
+#                       sans dossier, prend le répertoire courant
+#   spaces status       liste les agents et leur état
+#   spaces restart      redémarre le serveur herdr
+#
+# Ensuite : `herdr` dans un terminal pour s'attacher.
+# Dépend de : herdr, jq.
+
+set -euo pipefail
+
+SOCK="$HOME/.config/herdr/herdr.sock"
+
+# Le serveur doit démarrer sans les variables d'une session Claude Code parente,
+# sinon les agents des panes héritent du marqueur enfant et ne sauvegardent
+# plus leurs transcripts (pas de `claude --resume` possible).
+start_server() {
+  [ -S "$SOCK" ] && herdr workspace list >/dev/null 2>&1 && return 0
+  echo "→ démarrage du serveur herdr"
+  env -u CLAUDECODE \
+      -u CLAUDE_CODE_CHILD_SESSION -u CLAUDE_CODE_SESSION_ID \
+      -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_EXECPATH \
+      -u CLAUDE_CODE_MESSAGING_SOCKET -u CLAUDE_CODE_MESSAGING_TOKEN \
+      -u CLAUDE_PID -u CLAUDE_EFFORT \
+      nohup herdr server >/dev/null 2>&1 &
+  disown
+  for _ in $(seq 20); do
+    sleep 0.5
+    herdr workspace list >/dev/null 2>&1 && return 0
+  done
+  echo "serveur herdr injoignable" >&2
+  exit 1
+}
+
+ws_id_by_label() {
+  herdr workspace list | jq -r --arg l "$1" \
+    '.result.workspaces[] | select(.label == $l) | .workspace_id'
+}
+
+# Démarre claude dans un pane. Claude Code affiche un prompt « trust this folder »
+# sur un dossier jamais ouvert : on l'accepte puis on relance l'attachement.
+start_agent() {
+  local name=$1 pane=$2
+  if herdr agent start "$name" --kind claude --pane "$pane" --timeout 30000 >/dev/null 2>&1; then
+    return 0
+  fi
+  if herdr pane read "$pane" --format text --lines 20 2>/dev/null | grep -q "trust this folder"; then
+    herdr pane send-keys "$pane" down enter
+    sleep 3
+  fi
+  herdr agent start "$name" --kind claude --pane "$pane" --timeout 30000 >/dev/null 2>&1 || true
+}
+
+# Un tab « chantier » : agent claude à gauche, shell libre à droite (dev, tests, git).
+# Le pane shell n'apparaît pas dans la liste des agents, il ne fait pas de bruit.
+code_tab() {
+  local ws=$1 label=$2 dir=$3 agent=$4 tab pane shell
+  tab=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "$label" --no-focus \
+        | jq -r '.result.tab.tab_id')
+  pane=$(herdr pane list --workspace "$ws" | jq -r --arg t "$tab" \
+        '.result.panes[] | select(.tab_id == $t) | .pane_id' | head -1)
+  shell=$(herdr pane split "$pane" --direction right --ratio 0.62 --cwd "$dir" --no-focus \
+        | jq -r '.result.pane.pane_id')
+  herdr pane rename "$shell" shell >/dev/null 2>&1 || true
+  start_agent "$agent" "$pane"
+}
+
+# herdr ouvre toujours un tab par défaut à la création d'un workspace : on le ferme.
+drop_default_tab() {
+  local ws=$1 first
+  first=$(herdr tab list --workspace "$ws" | jq -r '.result.tabs[0].tab_id')
+  [ "$(herdr tab list --workspace "$ws" | jq '.result.tabs | length')" -gt 1 ] \
+    && herdr tab close "$first" >/dev/null 2>&1 || true
+}
+
+space_add() {
+  local dir label name ws
+  dir=${2:-$PWD}
+  dir=$(cd "$dir" 2>/dev/null && pwd) || { echo "dossier introuvable : ${2:-$PWD}" >&2; exit 1; }
+  label=${1:-$(basename "$dir")}
+  name=$(printf '%s' "$label" | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9_-' '-' \
+         | sed 's/^[^a-z]*//; s/-*$//' | cut -c1-32)
+  [ -n "$name" ] || { echo "label inutilisable : $label" >&2; exit 1; }
+
+  ws=$(ws_id_by_label "$name")
+  if [ -n "$ws" ]; then echo "le space $name existe déjà"; return 0; fi
+  ws=$(herdr workspace create --cwd "$dir" --label "$name" --no-focus \
+       | jq -r '.result.workspace.workspace_id')
+  code_tab "$ws" "$name" "$dir" "$name"
+  drop_default_tab "$ws"
+  echo "✓ $name — $dir"
+}
+
+case "${1:-}" in
+  add)     start_server; space_add "${2:-}" "${3:-}" ;;
+  status)
+    herdr agent list | jq -r \
+      '.result.agents[] | "\(.agent_status)\t\(.name)\t\(.cwd)"' | column -t ;;
+  restart)
+    herdr server stop >/dev/null 2>&1 || true
+    sleep 1; start_server
+    echo "→ tape \`herdr\` pour t'attacher" ;;
+  *)
+    echo "usage: spaces [add <nom> [dossier]|status|restart]" >&2
+    exit 1 ;;
+esac

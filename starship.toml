@@ -1,0 +1,69 @@
+# ── Starship — Batman Style ──────────────────
+# Clair. Pro. Pas de bazar.
+
+format = """
+$directory$git_branch$git_status$python$nodejs$line_break$character"""
+
+add_newline = true
+
+# ── Directory ────────────────────────────────
+[directory]
+style = "bold cyan"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+# ── Git ──────────────────────────────────────
+[git_branch]
+symbol = " "
+style = "bold white"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = "bold yellow"
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "$"
+modified = "~"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+# ── Languages (only when relevant) ───────────
+[python]
+symbol = " "
+style = "bold yellow"
+format = '[$symbol$pyenv_prefix($version)(\($virtualenv\))]($style) '
+detect_files = ["*.py", "requirements.txt", "pyproject.toml", "Pipfile"]
+
+[nodejs]
+symbol = " "
+style = "bold green"
+format = '[$symbol($version)]($style) '
+detect_files = ["package.json", ".nvmrc", "app.json", "expo.json"]
+
+# ── Prompt character ─────────────────────────
+[character]
+success_symbol = "[❯](bold white)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold cyan)"
+
+# ── Disabled noise ────────────────────────────
+[cmd_duration]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
+[time]
+disabled = true
+
+[package]
+disabled = true

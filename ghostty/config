@@ -1,0 +1,50 @@
+# Confort
+scrollback-limit = 500000
+
+# ── Thème light minimaliste (Apple-like) ─────────────────────
+theme = Apple System Colors Light
+window-theme = light
+font-family = JetBrainsMono Nerd Font
+font-size = 13
+
+# Vert Apple plus vif pour les infos importantes (succès, git, etc.)
+palette = 2=#34c759
+palette = 10=#30d158
+
+# Sélection texte en orange Claude
+selection-background = #d97757
+selection-foreground = #000000
+
+# Curseur fin façon Apple, orange Claude, clignotant
+cursor-style = bar
+cursor-style-blink = true
+cursor-color = #d97757
+cursor-text = #ffffff
+mouse-hide-while-typing = true
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+
+# ── Copier/Coller rapide ─────────────────────────────────────
+# Ctrl+V n'est PAS bindé ici volontairement : Claude Code (et d'autres
+# TUI) ont besoin de recevoir le Ctrl+V brut pour détecter une image
+# dans le presse-papier. Si Ghostty l'intercepte, la détection d'image
+# ne se déclenche jamais. Ctrl+Shift+V reste dispo pour coller du texte
+# dans un shell classique, et le clic-milieu colle sans aucune touche.
+clipboard-read = allow
+clipboard-paste-protection = false
+clipboard-trim-trailing-spaces = true
+
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+
+# Reload config à chaud
+keybind = ctrl+shift+comma=reload_config
+
+# Selection -> presse-papiers classique (Ctrl+V / Ctrl+Shift+V), pas seulement le clic molette
+copy-on-select = clipboard
+
+# Ctrl+C copie si du texte est selectionne, sinon reste le vrai Ctrl+C (interruption)
+keybind = performable:ctrl+c=copy_to_clipboard
+
+# Toujours demander avant de fermer un onglet ou une fenêtre (fermeture par erreur d’un Claude en cours)
+confirm-close-surface = always
