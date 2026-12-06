@@ -73,7 +73,11 @@
   // IA : suggestions Copilot (compte GitHub), pas de télémétrie ; son quand l'agent a fini
   "edit_predictions": { "provider": "copilot" },
   "telemetry": { "diagnostics": false, "metrics": false },
-  "agent": { "play_sound_when_agent_done": "when_hidden" },
+  // Agent Zed : outils autorisés sans confirmation (remplace always_allow_tool_actions)
+  "agent": {
+    "play_sound_when_agent_done": "when_hidden",
+    "tool_permissions": { "default": "allow" }
+  },
 
   "theme_overrides": {
     "One Dark": {
