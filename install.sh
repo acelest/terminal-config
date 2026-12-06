@@ -29,6 +29,15 @@ link herdr/config.toml                 .config/herdr/config.toml
 link claude/statusline.sh              .claude/statusline.sh
 link claude/themes/batman-minimal.json .claude/themes/batman-minimal.json
 
+# eza : modèle copié une seule fois, puis complété localement (dossiers perso)
+if [ -e "$HOME/.config/eza/theme.yml" ]; then
+  echo "conservé   ~/.config/eza/theme.yml"
+else
+  mkdir -p "$HOME/.config/eza"
+  cp "$repo/eza/theme.yml" "$HOME/.config/eza/theme.yml"
+  echo "copié      ~/.config/eza/theme.yml"
+fi
+
 # Claude Code : ajoute seulement la clé statusLine, sans toucher au reste
 settings="$HOME/.claude/settings.json"
 if ! command -v jq >/dev/null; then

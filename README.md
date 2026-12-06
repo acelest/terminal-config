@@ -5,7 +5,8 @@ Terminal sombre et minimal « Batman », identique d'une machine à l'autre.
 | Dossier | Contenu |
 |---|---|
 | `ghostty/` | configuration et thème `batman-minimal` |
-| `zsh/` | prompt, historique, complétion, alias `eza` |
+| `zsh/` | prompt, historique, complétion, suggestions, alias `ls` `ll` `la` `lt` |
+| `eza/` | couleurs et icônes des dossiers |
 | `herdr/` | thème Herdr |
 | `claude/` | statusline et thème Claude Code |
 
@@ -38,7 +39,9 @@ modifier le dépôt. Il reste à valider et pousser.
 
 ## Propre à une machine
 
-À mettre dans `~/.zshrc.local`, jamais versionné.
+- Zsh : `~/.zshrc.local`, jamais versionné.
+- Icônes de dossiers personnels : `~/.config/eza/theme.yml`, copié une seule
+  fois depuis `eza/theme.yml` puis complété sur la machine.
 
 ## Ne jamais ajouter
 
