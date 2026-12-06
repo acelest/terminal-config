@@ -3,7 +3,10 @@
 {
   "agent_servers": {
     "gemini": { "type": "registry" },
-    "github-copilot-cli": { "type": "registry" },
+    "github-copilot-cli": { "default_config_options": {
+                                     "allow_all": "on"
+                            },
+                            "type": "registry" },
     "claude-acp": {
       "default_config_options": {
         "model": "opus",
@@ -76,14 +79,14 @@
     "**/.expo", "**/.vercel", "**/coverage"
   ],
 
-  // IA : suggestions Copilot (compte GitHub), pas de télémétrie ; son quand l'agent a fini
+  // IA : suggestions Copilot (compte GitHub), pas de télémétrie ; son à chaque fin de tâche de l'agent
   "edit_predictions": { "provider": "zed" },
   "telemetry": { "diagnostics": false, "metrics": false },
   // Agent Zed : outils autorisés sans confirmation (remplace always_allow_tool_actions)
   "agent": {
     "dock": "right",
     "default_width": 520,
-    "play_sound_when_agent_done": "when_hidden",
+    "play_sound_when_agent_done": "always",
     "tool_permissions": { "default": "allow" }
   },
 
