@@ -2,6 +2,8 @@
 // IA : Claude Code en agent externe (panneau Agent), pas de clés API dans ce fichier.
 {
   "agent_servers": {
+    "gemini": { "type": "registry" },
+    "github-copilot-cli": { "type": "registry" },
     "claude-acp": {
       "default_config_options": {
         "model": "opus",
