@@ -8,3 +8,10 @@ name = "terminal"
 accent = "#f2c230"
 active_row_bg = "#1c1c1f"
 selection_bg = "#2c2c30"
+
+# Agent fini ou en attente dans un autre espace : son + notification du bureau
+[ui.sound]
+enabled = true
+
+[ui.toast]
+delivery = "system"
