@@ -1,6 +1,11 @@
 // Zed — Batman Minimal (même palette que Ghostty et Claude Code)
 // IA : Claude Code en agent externe (panneau Agent), pas de clés API dans ce fichier.
 {
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
   "theme": { "mode": "dark", "dark": "One Dark", "light": "One Light" },
   "icon_theme": "Zed (Default)",
   "base_keymap": "VSCode",
