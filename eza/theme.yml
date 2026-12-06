@@ -1,12 +1,12 @@
 # Batman Minimal : noms de dossiers gris, icônes ambre pour les dossiers connus
 # Copié une seule fois par install.sh ; ajoute tes dossiers perso dans ~/.config/eza/theme.yml
 filekinds:
-  directory: {foreground: "#a8a6a0"}
+  directory: {foreground: DarkGray}
 filenames:
-  Desktop: {icon: {glyph: "", style: {foreground: "#f2c230"}}}
-  Documents: {icon: {glyph: "󰲂", style: {foreground: "#f2c230"}}}
-  Downloads: {icon: {glyph: "󰉍", style: {foreground: "#f2c230"}}}
-  Music: {icon: {glyph: "󱍙", style: {foreground: "#f2c230"}}}
-  Pictures: {icon: {glyph: "󰉏", style: {foreground: "#f2c230"}}}
-  Videos: {icon: {glyph: "", style: {foreground: "#f2c230"}}}
-  Projects: {icon: {glyph: "", style: {foreground: "#f2c230"}}}
+  Desktop: {icon: {glyph: "", style: {foreground: Yellow}}}
+  Documents: {icon: {glyph: "󰲂", style: {foreground: Yellow}}}
+  Downloads: {icon: {glyph: "󰉍", style: {foreground: Yellow}}}
+  Music: {icon: {glyph: "󱍙", style: {foreground: Yellow}}}
+  Pictures: {icon: {glyph: "󰉏", style: {foreground: Yellow}}}
+  Videos: {icon: {glyph: "", style: {foreground: Yellow}}}
+  Projects: {icon: {glyph: "", style: {foreground: Yellow}}}

@@ -1,0 +1,24 @@
+# Batman Light : papier blanc cassé, texte graphite, accent ambre foncé
+background = #f5f3ee
+foreground = #1c1c1f
+cursor-color = #a87400
+cursor-text = #f5f3ee
+selection-background = #e8dcbc
+selection-foreground = #1c1c1f
+
+palette = 0=#1c1c1f
+palette = 1=#b3443e
+palette = 2=#4f7a3a
+palette = 3=#a87400
+palette = 4=#3b5f8a
+palette = 5=#7a5a8a
+palette = 6=#3f7a76
+palette = 7=#5a5a60
+palette = 8=#8a8a90
+palette = 9=#c4554f
+palette = 10=#5e8a48
+palette = 11=#c08a00
+palette = 12=#4a72a0
+palette = 13=#8c6aa0
+palette = 14=#4d8c87
+palette = 15=#2c2c30

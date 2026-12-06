@@ -30,14 +30,14 @@ bindkey '^[OA' up-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
 
 # Prompt natif, même style que la statusline :
-# chemin gris, dossier courant en italique, branche, ❯ ambre
+# couleurs du thème du terminal : 8 = gris, 3 = ambre (clair comme sombre)
 autoload -Uz vcs_info add-zsh-hook
 zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:*' check-for-changes true
-zstyle ':vcs_info:*' unstagedstr ' %F{#f2c230}●'
-zstyle ':vcs_info:*' stagedstr ' %F{#f2c230}●'
-zstyle ':vcs_info:git:*' formats $'  %F{#f2c230}%f %F{#8e8e93}%b%u%c%f'
-zstyle ':vcs_info:git:*' actionformats $'  %F{#f2c230}%f %F{#8e8e93}%b|%a%u%c%f'
+zstyle ':vcs_info:*' unstagedstr ' %F{3}●'
+zstyle ':vcs_info:*' stagedstr ' %F{3}●'
+zstyle ':vcs_info:git:*' formats $'  %F{3}%f %F{8}%b%u%c%f'
+zstyle ':vcs_info:git:*' actionformats $'  %F{3}%f %F{8}%b|%a%u%c%f'
 add-zsh-hook precmd vcs_info
 setopt PROMPT_SUBST
 _prompt_dir() {
@@ -51,10 +51,10 @@ _prompt_dir() {
   _dir_parent=${_dir_parent//\%/%%} _dir_name=${_dir_name//\%/%%}
 }
 add-zsh-hook precmd _prompt_dir
-PROMPT=$'\n%F{#6e6e73}${_dir_parent}%f%F{#e8e6e1}%{\e[3m%}${_dir_name}%{\e[23m%}%f${vcs_info_msg_0_} %F{#f2c230}❯%f '
+PROMPT=$'\n%F{8}${_dir_parent}%f%{\e[3m%}${_dir_name}%{\e[23m%}%f${vcs_info_msg_0_} %F{3}❯%f '
 
 # Suggestion grise tirée de l'historique (flèche droite pour accepter)
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6e6e73'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 for f in ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh \
          /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
          ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh; do

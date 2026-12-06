@@ -25,12 +25,14 @@ link() {
 link zsh/zshrc                         .zshrc
 link ghostty/config.ghostty            .config/ghostty/config.ghostty
 link ghostty/themes/batman-minimal     .config/ghostty/themes/batman-minimal
+link ghostty/themes/batman-light       .config/ghostty/themes/batman-light
 link herdr/config.toml                 .config/herdr/config.toml
 link zed/settings.json                 .config/zed/settings.json
 link zed/keymap.json                   .config/zed/keymap.json
 link zed/snippets                      .config/zed/snippets
 link claude/statusline.sh             .claude/statusline.sh
 link claude/themes/batman-minimal.json .claude/themes/batman-minimal.json
+link claude/themes/batman-light.json   .claude/themes/batman-light.json
 
 # eza : modèle copié une seule fois, puis complété localement (dossiers perso)
 if [ -e "$HOME/.config/eza/theme.yml" ]; then

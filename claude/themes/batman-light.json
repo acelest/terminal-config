@@ -1,0 +1,10 @@
+{
+  "name": "Batman Light",
+  "base": "light",
+  "overrides": {
+    "claude": "#a87400",
+    "text": "#1c1c1f",
+    "inactive": "#6e6e73",
+    "userMessageBackground": "#ebe8e1"
+  }
+}

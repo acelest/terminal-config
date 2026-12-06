@@ -6,7 +6,7 @@
       "type": "registry"
     }
   },
-  "theme": { "mode": "dark", "dark": "One Dark", "light": "One Light" },
+  "theme": { "mode": "light", "light": "One Light", "dark": "One Dark" },
   "icon_theme": "Zed (Default)",
   "base_keymap": "VSCode",
 
@@ -80,6 +80,36 @@
   },
 
   "theme_overrides": {
+    "One Light": {
+      "background": "#efece6",
+      "surface.background": "#efece6",
+      "elevated_surface.background": "#fbfaf7",
+      "editor.background": "#f5f3ee",
+      "editor.gutter.background": "#f5f3ee",
+      "editor.active_line.background": "#ebe8e1",
+      "editor.line_number": "#a8a6a0",
+      "editor.active_line_number": "#a87400",
+      "panel.background": "#efece6",
+      "title_bar.background": "#efece6",
+      "status_bar.background": "#efece6",
+      "toolbar.background": "#f5f3ee",
+      "tab_bar.background": "#efece6",
+      "tab.inactive_background": "#efece6",
+      "tab.active_background": "#f5f3ee",
+      "terminal.background": "#f5f3ee",
+      "scrollbar.track.background": "#f5f3ee",
+      "text": "#1c1c1f",
+      "text.muted": "#6e6e73",
+      "text.accent": "#a87400",
+      "border": "#dcd8cf",
+      "border.variant": "#e5e1d8",
+      "border.focused": "#a87400",
+      "element.selected": "#e8dcbc",
+      "search.match_background": "#a8740033",
+      "players": [
+        { "cursor": "#a87400", "background": "#a87400", "selection": "#a8740026" }
+      ]
+    },
     "One Dark": {
       "background": "#17171a",
       "surface.background": "#17171a",

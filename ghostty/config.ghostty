@@ -1,8 +1,8 @@
 # Ghostty 1.4.0 — référence : https://ghostty.org/docs/config/reference
 
-# Apparence (couleurs dans themes/batman-minimal)
-theme = batman-minimal
-window-theme = dark
+# Apparence claire (themes/batman-light) ; version sombre : themes/batman-minimal
+theme = batman-light
+window-theme = light
 font-family = JetBrainsMono Nerd Font
 font-size = 13
 

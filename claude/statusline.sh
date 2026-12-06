@@ -11,11 +11,11 @@ dir=$(get '.workspace.current_dir')
 ctx=$(get '.context_window.used_percentage | numbers | round')
 
 esc=$(printf '\033')
-amber="${esc}[38;2;242;194;48m"
-grey="${esc}[38;2;142;142;147m"
-text="${esc}[38;2;232;230;225m"
-dim="${esc}[38;2;74;74;80m"
-red="${esc}[38;2;217;112;112m"
+amber="${esc}[33m"
+grey="${esc}[90m"
+text="${esc}[39m"
+dim="${esc}[90m"
+red="${esc}[31m"
 bold="${esc}[1m"
 italic="${esc}[3m"
 reset="${esc}[0m"
