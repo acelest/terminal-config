@@ -1,0 +1,10 @@
+{
+  "name": "Batman Minimal",
+  "base": "dark",
+  "overrides": {
+    "claude": "#f2c230",
+    "text": "#e8e6e1",
+    "inactive": "#8e8e93",
+    "userMessageBackground": "#1c1c1f"
+  }
+}
