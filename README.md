@@ -8,13 +8,14 @@ Terminal sombre et minimal « Batman », identique d'une machine à l'autre.
 | `zsh/` | prompt, historique, complétion, suggestions, alias `ls` `ll` `la` `lt` |
 | `eza/` | couleurs et icônes des dossiers |
 | `herdr/` | thème Herdr |
+| `zed/` | réglages et couleurs Zed |
 | `claude/` | statusline et thème Claude Code |
 
 ## Prérequis
 
 Ghostty, Zsh, Git, `jq`, `eza`, la police
 [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads).
-Optionnels : `zsh-autosuggestions`, Herdr, Claude Code, NVM.
+Optionnels : `zsh-autosuggestions`, Herdr, Zed, Claude Code, NVM.
 
 Ubuntu : `sudo apt install zsh git jq eza zsh-autosuggestions`
 

@@ -1,0 +1,51 @@
+// Zed — Batman Minimal (même palette que Ghostty et Claude Code)
+{
+  "theme": { "mode": "dark", "dark": "One Dark", "light": "One Light" },
+  "icon_theme": "Zed (Default)",
+
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 13,
+  "ui_font_size": 15,
+  "terminal": { "font_family": "JetBrainsMono Nerd Font", "font_size": 13 },
+
+  "cursor_blink": false,
+  "current_line_highlight": "gutter",
+  "minimap": { "show": "never" },
+  "scrollbar": { "show": "auto" },
+  "tab_bar": { "show_nav_history_buttons": false },
+  "toolbar": { "breadcrumbs": true, "quick_actions": false },
+  "format_on_save": "on",
+
+  "theme_overrides": {
+    "One Dark": {
+      "background": "#0b0b0d",
+      "surface.background": "#0b0b0d",
+      "elevated_surface.background": "#1c1c1f",
+      "editor.background": "#0b0b0d",
+      "editor.gutter.background": "#0b0b0d",
+      "editor.active_line.background": "#1c1c1f",
+      "editor.line_number": "#4a4a50",
+      "editor.active_line_number": "#f2c230",
+      "panel.background": "#0b0b0d",
+      "title_bar.background": "#0b0b0d",
+      "status_bar.background": "#0b0b0d",
+      "toolbar.background": "#0b0b0d",
+      "tab_bar.background": "#0b0b0d",
+      "tab.inactive_background": "#0b0b0d",
+      "tab.active_background": "#1c1c1f",
+      "terminal.background": "#0b0b0d",
+      "scrollbar.track.background": "#0b0b0d",
+      "text": "#e8e6e1",
+      "text.muted": "#8e8e93",
+      "text.accent": "#f2c230",
+      "border": "#1c1c1f",
+      "border.variant": "#1c1c1f",
+      "border.focused": "#f2c230",
+      "element.selected": "#2c2c30",
+      "search.match_background": "#f2c23040",
+      "players": [
+        { "cursor": "#f2c230", "background": "#f2c230", "selection": "#f2c23033" }
+      ]
+    }
+  }
+}

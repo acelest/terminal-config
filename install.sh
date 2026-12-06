@@ -26,7 +26,8 @@ link zsh/zshrc                         .zshrc
 link ghostty/config.ghostty            .config/ghostty/config.ghostty
 link ghostty/themes/batman-minimal     .config/ghostty/themes/batman-minimal
 link herdr/config.toml                 .config/herdr/config.toml
-link claude/statusline.sh              .claude/statusline.sh
+link zed/settings.json                 .config/zed/settings.json
+link claude/statusline.sh             .claude/statusline.sh
 link claude/themes/batman-minimal.json .claude/themes/batman-minimal.json
 
 # eza : modèle copié une seule fois, puis complété localement (dossiers perso)
