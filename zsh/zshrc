@@ -1,0 +1,69 @@
+# Zsh minimal. Réglages propres à une machine : ~/.zshrc.local
+
+# PATH (sans doublons)
+typeset -U path PATH
+path=("$HOME/.local/bin" $path)
+
+# Historique
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+# Clavier : Ctrl+gauche / Ctrl+droite se déplacent mot par mot
+bindkey -e
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+
+# Complétion native (Tab), menu navigable, insensible à la casse
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Flèches haut/bas : historique filtré par le début de la ligne
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# Prompt natif : dossier, branche Git (si dépôt), symbole ambre
+autoload -Uz vcs_info add-zsh-hook
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats ' %F{#8e8e93}%b%f'
+zstyle ':vcs_info:git:*' actionformats ' %F{#8e8e93}%b|%a%f'
+add-zsh-hook precmd vcs_info
+setopt PROMPT_SUBST
+PROMPT='%F{#e8e6e1}%~%f${vcs_info_msg_0_} %F{#f2c230}❯%f '
+
+# Suggestion grise tirée de l'historique (flèche droite pour accepter)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6e6e73'
+for f in ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh \
+         /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+         ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  [[ -r $f ]] && { source $f; break; }
+done
+unset f
+
+# Listing avec eza : icônes, dossiers d'abord en ambre
+if (( $+commands[eza] )); then
+  export EZA_COLORS="di=33"
+  alias ls='eza --icons=auto --group-directories-first'
+  alias ll='ls -l --git'
+  alias la='ll -a'
+  alias lt='ls --tree --level=2'
+fi
+
+# Node.js via NVM, s'il est installé
+for d in "$HOME/.config/nvm" "$HOME/.nvm"; do
+  [[ -s $d/nvm.sh ]] || continue
+  export NVM_DIR=$d
+  source "$NVM_DIR/nvm.sh"
+  [[ -s $NVM_DIR/bash_completion ]] && source "$NVM_DIR/bash_completion"
+  break
+done
+unset d
+
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local

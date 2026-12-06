@@ -1,0 +1,24 @@
+# Batman Minimal : noir profond, blanc cassé, accent ambre
+background = #0b0b0d
+foreground = #e8e6e1
+cursor-color = #f2c230
+cursor-text = #0b0b0d
+selection-background = #2c2c30
+selection-foreground = #e8e6e1
+
+palette = 0=#1c1c1f
+palette = 1=#d97070
+palette = 2=#94b583
+palette = 3=#f2c230
+palette = 4=#7f9cc0
+palette = 5=#a98fb5
+palette = 6=#7fb0ac
+palette = 7=#c9c7c2
+palette = 8=#8e8e93
+palette = 9=#e58a8a
+palette = 10=#a9c799
+palette = 11=#f6d366
+palette = 12=#9ab4d4
+palette = 13=#bfa7ca
+palette = 14=#98c5c1
+palette = 15=#e8e6e1

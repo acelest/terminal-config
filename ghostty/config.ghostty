@@ -1,0 +1,24 @@
+# Ghostty 1.4.0 — référence : https://ghostty.org/docs/config/reference
+
+# Apparence (couleurs dans themes/batman-minimal)
+theme = batman-minimal
+window-theme = dark
+font-family = JetBrainsMono Nerd Font
+font-size = 13
+
+# Curseur fin, sans clignotement
+cursor-style = bar
+cursor-style-blink = false
+mouse-hide-while-typing = true
+shell-integration-features = no-cursor,sudo,title
+
+# La sélection est copiée dans le presse-papiers et pour le clic molette
+copy-on-select = both
+
+# Ctrl+C copie s'il y a une sélection, sinon interrompt.
+# Ctrl+Shift+C / Ctrl+Shift+V (copier / coller) sont natifs.
+# Ctrl+V reste libre pour les applications du terminal.
+keybind = performable:ctrl+c=copy_to_clipboard
+
+# Toujours confirmer avant de fermer un onglet ou une fenêtre
+confirm-close-surface = always
