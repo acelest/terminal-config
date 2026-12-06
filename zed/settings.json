@@ -20,7 +20,7 @@
   "buffer_font_size": 13,
   "ui_font_size": 15,
   "terminal": {
-    "dock": "right",
+    "dock": "bottom",
     "font_family": "JetBrainsMono Nerd Font",
     "font_size": 13,
     "line_height": "standard"
@@ -81,6 +81,8 @@
   "telemetry": { "diagnostics": false, "metrics": false },
   // Agent Zed : outils autorisés sans confirmation (remplace always_allow_tool_actions)
   "agent": {
+    "dock": "right",
+    "default_width": 520,
     "play_sound_when_agent_done": "when_hidden",
     "tool_permissions": { "default": "allow" }
   },
