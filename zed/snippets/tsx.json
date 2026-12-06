@@ -1,0 +1,40 @@
+{
+  "Component": {
+    "prefix": "com",
+    "description": "Composant TypeScript de base",
+    "body": ["export const ${1:ComponentName} = () => {", "  return $2", "}"]
+  },
+  "Component with props": {
+    "prefix": "comp",
+    "description": "Composant TypeScript avec props",
+    "body": [
+      "export type ${1:ComponentName}Props = {",
+      "  $2",
+      "}",
+      "",
+      "export const ${1:ComponentName} = (props: ${1:ComponentName}Props) => {",
+      "  return $3",
+      "}"
+    ]
+  },
+  "Component with children": {
+    "prefix": "comc",
+    "description": "Composant TypeScript avec children",
+    "body": [
+      "import type { PropsWithChildren } from \"react\";",
+      "",
+      "export type ${1:ComponentName}Props = PropsWithChildren<{",
+      "  $2",
+      "}>",
+      "",
+      "export const ${1:ComponentName} = (props: ${1:ComponentName}Props) => {",
+      "  return $3",
+      "}"
+    ]
+  },
+  "Server Component": {
+    "prefix": "coms",
+    "description": "Server Component",
+    "body": ["export const ${1:ComponentName} = async () => {", "  return $2", "}"]
+  }
+}

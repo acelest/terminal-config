@@ -1,0 +1,23 @@
+// Zed — raccourcis (Linux, clavier français)
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-g": "git_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-escape": "editor::ShowCompletions"
+    }
+  },
+  {
+    // Commenter avec Ctrl+/ sur clavier AZERTY
+    "context": "Editor",
+    "use_key_equivalents": false,
+    "bindings": {
+      "ctrl-/": ["editor::ToggleComments", { "advance_downwards": false }]
+    }
+  }
+]

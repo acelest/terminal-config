@@ -27,6 +27,8 @@ link ghostty/config.ghostty            .config/ghostty/config.ghostty
 link ghostty/themes/batman-minimal     .config/ghostty/themes/batman-minimal
 link herdr/config.toml                 .config/herdr/config.toml
 link zed/settings.json                 .config/zed/settings.json
+link zed/keymap.json                   .config/zed/keymap.json
+link zed/snippets                      .config/zed/snippets
 link claude/statusline.sh             .claude/statusline.sh
 link claude/themes/batman-minimal.json .claude/themes/batman-minimal.json
 

@@ -1,20 +1,74 @@
 // Zed — Batman Minimal (même palette que Ghostty et Claude Code)
+// IA : Claude Code en agent externe (panneau Agent), pas de clés API dans ce fichier.
 {
   "theme": { "mode": "dark", "dark": "One Dark", "light": "One Light" },
   "icon_theme": "Zed (Default)",
+  "base_keymap": "VSCode",
 
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_size": 13,
   "ui_font_size": 15,
-  "terminal": { "font_family": "JetBrainsMono Nerd Font", "font_size": 13 },
+  "terminal": {
+    "dock": "right",
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 13,
+    "line_height": "standard"
+  },
 
+  // Éditeur
   "cursor_blink": false,
   "current_line_highlight": "gutter",
   "minimap": { "show": "never" },
   "scrollbar": { "show": "auto" },
-  "tab_bar": { "show_nav_history_buttons": false },
-  "toolbar": { "breadcrumbs": true, "quick_actions": false },
+  "indent_guides": { "enabled": true, "coloring": "indent_aware" },
   "format_on_save": "on",
+  "autosave": "on_focus_change",
+
+  // Onglets : icônes, statut Git, erreurs ; 6 maximum ; sans boutons < >
+  "tabs": { "file_icons": true, "git_status": true, "show_diagnostics": "errors" },
+  "max_tabs": 6,
+  "tab_bar": { "show": true, "show_nav_history_buttons": false },
+  "toolbar": { "breadcrumbs": true, "quick_actions": false },
+
+  // Panneaux : fichiers à gauche, panneaux de collaboration masqués
+  "project_panel": { "button": true, "dock": "left", "git_status": true, "indent_size": 16 },
+  "collaboration_panel": { "button": false },
+  "notification_panel": { "button": false },
+
+  // Erreurs affichées dans la ligne (façon Error Lens)
+  "diagnostics": {
+    "button": true,
+    "include_warnings": true,
+    "inline": { "enabled": true, "update_debounce_ms": 150, "padding": 4, "min_column": 0 }
+  },
+
+  // JS / TS : Prettier + ESLint à l'enregistrement
+  "languages": {
+    "TypeScript": {
+      "formatter": "prettier",
+      "code_actions_on_format": { "source.organizeImports": true, "source.fixAll.eslint": true }
+    },
+    "TSX": {
+      "formatter": "prettier",
+      "code_actions_on_format": { "source.organizeImports": true, "source.fixAll.eslint": true }
+    },
+    "JavaScript": {
+      "formatter": "prettier",
+      "code_actions_on_format": { "source.fixAll.eslint": true }
+    }
+  },
+
+  // Dossiers lourds ignorés dans la recherche et l'arborescence
+  "file_scan_exclusions": [
+    "**/.git", "**/.svn", "**/.hg", "**/CVS", "**/.DS_Store", "**/Thumbs.db",
+    "**/node_modules", "**/.next", "**/dist", "**/out", "**/.turbo",
+    "**/.expo", "**/.vercel", "**/coverage"
+  ],
+
+  // IA : pas de prédiction de code ni de télémétrie ; son quand l'agent a fini
+  "edit_predictions": { "provider": "none" },
+  "telemetry": { "diagnostics": false, "metrics": false },
+  "agent": { "play_sound_when_agent_done": "when_hidden" },
 
   "theme_overrides": {
     "One Dark": {
