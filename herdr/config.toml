@@ -1,10 +1,10 @@
 onboarding = false
 
 [theme]
-# Suit les couleurs de Ghostty (thème batman-light)
+# Suit les couleurs de Ghostty (thème batman-minimal)
 name = "terminal"
 
 [theme.custom]
-accent = "#a87400"
-active_row_bg = "#ebe8e1"
-selection_bg = "#e8dcbc"
+accent = "#f2c230"
+active_row_bg = "#1c1c1f"
+selection_bg = "#2c2c30"
