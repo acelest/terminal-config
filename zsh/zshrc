@@ -2,6 +2,11 @@
 
 # PATH (sans doublons)
 typeset -U path PATH
+# Mac : Homebrew d'abord, sinon eza, jq, node… restent introuvables
+for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  [[ -x $b ]] && { eval "$($b shellenv)"; break; }
+done
+unset b
 path=("$HOME/.local/bin" $path)
 
 # Historique

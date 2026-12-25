@@ -19,6 +19,8 @@ Optionnels : `zsh-autosuggestions`, Herdr, Zed, Claude Code, NVM.
 
 Ubuntu : `sudo apt install zsh git jq eza zsh-autosuggestions`
 
+Mac : tout vient du `Brewfile` de [claude-brain](https://github.com/acelest/claude-brain) (dossier `mac/`).
+
 ## Installer
 
 ```bash
